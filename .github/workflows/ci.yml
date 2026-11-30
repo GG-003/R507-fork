@@ -54,9 +54,9 @@ jobs:
           DATABASE_URL: mysql://symfony:symfony@127.0.0.1:3306/symfony
         run: |
           php bin/phpunit --coverage-text --coverage-clover=coverage.xml
-        
+
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v3
         with:
           file: ./coverage.xml
           fail_ci_if_error: true
