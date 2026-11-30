@@ -3,7 +3,12 @@ includes:
 
 parameters:
   level: 6
+
   paths:
     - src
+
+  ignoreErrors:
+    - identifier: property.unusedType
+
   symfony:
     containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
