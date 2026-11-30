@@ -8,8 +8,8 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * @extends AbstractCrudController<Contact>
@@ -33,7 +33,7 @@ class ContactCrudController extends AbstractCrudController
         $markAsArchived = Action::new('markAsArchived', 'Marquer comme archivé')
             ->linkToCrudAction('markAsArchived')
             ->displayIf(function (Contact $object) {
-                return $object->getStatus() == 'treated';
+                return 'treated' == $object->getStatus();
             })
             ->addCssClass('btn btn-primary')
         ;
@@ -49,7 +49,7 @@ class ContactCrudController extends AbstractCrudController
         $object = $em->find(Contact::class, $request->query->get('entityId'));
 
         if (empty($object)) {
-            $this->addFlash('danger',"Le contact n'a pas été trouvé");
+            $this->addFlash('danger', "Le contact n'a pas été trouvé");
 
             return $this->redirectToRoute('admin_contact_index');
         }
@@ -57,7 +57,7 @@ class ContactCrudController extends AbstractCrudController
         $object->setStatus('treated');
         $em->flush();
 
-        $this->addFlash('success',"Le contact a été marqué comme traité");
+        $this->addFlash('success', 'Le contact a été marqué comme traité');
 
         return $this->redirectToRoute('admin_contact_detail', ['entityId' => $object->getId()]);
     }
@@ -67,7 +67,7 @@ class ContactCrudController extends AbstractCrudController
         $object = $em->find(Contact::class, $request->query->get('entityId'));
 
         if (empty($object)) {
-            $this->addFlash('danger',"Le contact n'a pas été trouvé");
+            $this->addFlash('danger', "Le contact n'a pas été trouvé");
 
             return $this->redirectToRoute('admin_contact_index');
         }
@@ -75,7 +75,7 @@ class ContactCrudController extends AbstractCrudController
         $object->setStatus('archived');
         $em->flush();
 
-        $this->addFlash('success',"Le contact a été marqué comme archivé");
+        $this->addFlash('success', 'Le contact a été marqué comme archivé');
 
         return $this->redirectToRoute('admin_contact_detail', ['entityId' => $object->getId()]);
     }
